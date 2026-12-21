@@ -1,0 +1,41 @@
+{
+  "repo": "fuel-price-emailer",
+  "status": "ok",
+  "item_count": 6,
+  "prices": [
+    {
+      "name": "Xăng E10 RON 95-V",
+      "zone1": 20340,
+      "zone2": 20740
+    },
+    {
+      "name": "Xăng E10 RON 95-III",
+      "zone1": 18040,
+      "zone2": 18400
+    },
+    {
+      "name": "Xăng E5 RON 92-II",
+      "zone1": 17340,
+      "zone2": 17680
+    },
+    {
+      "name": "DO 0,001S-V",
+      "zone1": 24280,
+      "zone2": 24760
+    },
+    {
+      "name": "DO 0,05S-II",
+      "zone1": 22180,
+      "zone2": 22620
+    },
+    {
+      "name": "Dầu hỏa 2-K",
+      "zone1": 21690,
+      "zone2": 22120
+    }
+  ],
+  "as_of": "2026-12-17T07:52:21.056Z",
+  "source": "Petrolimex (petrolimex.com.vn)",
+  "last_change_at": "2026-12-22T02:39:41+07:00",
+  "last_email_at": null
+}
