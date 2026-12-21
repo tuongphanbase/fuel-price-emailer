@@ -1,0 +1,24 @@
+/* Colours, fonts and the app bar come from ../emailer-dashboard/theme.css, shared by every page. */
+main{max-width:1000px;margin:0 auto;padding:20px 24px 48px;}
+.panel{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:16px;overflow:hidden;}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;}
+.facts > div{padding:14px 16px;border-left:1px solid var(--border);min-width:0;}
+.facts > div:first-child{border-left:none;}
+.facts dt{font-size:12px;color:var(--text-secondary);margin:0 0 6px;}
+.facts dd{margin:0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;}
+.note{margin:0;padding:12px 16px;border-top:1px solid var(--border);background:var(--warning-tint);color:var(--warning);font-size:13px;line-height:1.5;}
+.prices table{width:100%;border-collapse:collapse;font-size:15px;}
+.prices th{background:var(--surface-alt);color:var(--text-secondary);font-size:12px;font-weight:600;text-align:left;padding:10px 16px;}
+.prices td{padding:11px 16px;border-top:1px solid var(--border);}
+.prices .num{text-align:right;font-variant-numeric:tabular-nums;}
+.prices td.num{font-weight:600;}
+.prices .empty{color:var(--text-secondary);text-align:center;}
+.foot{margin:0;padding:10px 16px;border-top:1px solid var(--border);color:var(--text-secondary);font-size:12px;}
+@media (max-width:760px){
+  main{padding:16px 16px 40px;}
+  .facts{grid-template-columns:1fr 1fr;}
+  .facts > div{border-left:none;border-top:1px solid var(--border);}
+  .facts > div:nth-child(-n+2){border-top:none;}
+  .facts > div:nth-child(even){border-left:1px solid var(--border);}
+  .prices th,.prices td{padding-left:12px;padding-right:12px;}
+}

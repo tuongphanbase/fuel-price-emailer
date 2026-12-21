@@ -1,0 +1,69 @@
+name: Send Fuel Price
+
+on:
+  schedule:
+    # Every 30 minutes (UTC), like the other *-emailer repos. An email goes
+    # out only when Petrolimex's price table differs from the last email.
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # commit state/, history.csv, latest.json and docs/latest.json
+
+concurrency:
+  group: send-fuel-price
+  cancel-in-progress: false
+
+jobs:
+  send-fuel-price:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Without the Gmail secrets, the Send step is skipped (with a warning)
+      # instead of failing the run every time.
+      HAS_GMAIL: ${{ secrets.GMAIL_ADDRESS != '' && secrets.GMAIL_APP_PASSWORD != '' && secrets.FUEL_RECIPIENT != '' }}
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Read prices and build the email
+        env:
+          TIMEZONE: "Asia/Ho_Chi_Minh"
+          SEND_ON_FIRST_RUN: "true"
+        run: python fuel_price_emailer.py generate
+
+      - name: Warn that the Gmail secrets are missing
+        if: env.HAS_GMAIL != 'true'
+        run: echo "::warning::GMAIL_ADDRESS / GMAIL_APP_PASSWORD / FUEL_RECIPIENT secrets are not set, so no email was sent. Add them in Settings -> Secrets and variables -> Actions."
+
+      - name: Send email
+        if: env.HAS_GMAIL == 'true'
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          FUEL_RECIPIENT: ${{ secrets.FUEL_RECIPIENT }}
+        run: python fuel_price_emailer.py send
+
+      - name: Save state, price history and status
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          for f in state/last_sent.json state/last_seen.json history.csv latest.json docs/latest.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Update fuel price state [skip ci]"
+            git pull -q --rebase origin "$GITHUB_REF_NAME"
+            git push -q origin "HEAD:$GITHUB_REF_NAME"
+          else
+            echo "Nothing changed."
+          fi

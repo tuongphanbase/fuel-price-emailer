@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giá xăng dầu</title>
+<script>
+  // Same light/dark choice as the other tuongphanbase pages, else the system's.
+  (function(){
+    let t = null; try{ t = localStorage.getItem('fleet_theme'); }catch(e){}
+    document.documentElement.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  })();
+</script>
+<link rel="stylesheet" href="../emailer-dashboard/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="appbar">
+  <a class="appbar-name" href="../emailer-dashboard/">tuongphanbase</a>
+  <nav class="appbar-tabs" aria-label="Trang">
+    <a href="../emailer-dashboard/">Bot</a>
+    <a href="../emailer-dashboard/prices.html">Giá hôm nay</a>
+    <a href="../emailer-dashboard/projects.html">Dự án</a>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <div>
+      <h1>Giá xăng dầu</h1>
+      <div class="page-sub">Giá bán lẻ Petrolimex. Bot gửi email mỗi khi giá được điều chỉnh.</div>
+    </div>
+    <a class="btn" href="https://github.com/tuongphanbase/fuel-price-emailer">Mã nguồn</a>
+  </div>
+  <section class="panel" aria-label="Lần chạy gần nhất">
+    <dl class="facts">
+      <div><dt>Trạng thái</dt><dd><span class="tag" id="state">Đang tải…</span></dd></div>
+      <div><dt>Petrolimex cập nhật</dt><dd id="asof">—</dd></div>
+      <div><dt>Giá đổi gần nhất</dt><dd id="changed">—</dd></div>
+      <div><dt>Email gần nhất</dt><dd id="emailed">—</dd></div>
+    </dl>
+    <p class="note" id="note" hidden></p>
+  </section>
+  <section class="panel prices" aria-label="Bảng giá">
+    <table>
+      <thead><tr><th>Sản phẩm</th><th class="num">Vùng 1</th><th class="num">Vùng 2</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="3" class="empty">Chưa có dữ liệu</td></tr></tbody>
+    </table>
+    <p class="foot">Đơn vị: đồng/lít. Vùng 2 là các địa bàn xa cảng, kho. Bot kiểm tra 30 phút một lần.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
