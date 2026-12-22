@@ -3,6 +3,7 @@ generate/send flow with the network and SMTP replaced."""
 import csv
 import json
 import os
+import smtplib
 import sys
 import tempfile
 import unittest
@@ -181,7 +182,7 @@ class FlowTests(unittest.TestCase):
 
     def send(self):
         smtp = mock.MagicMock()
-        with mock.patch.object(fpe.smtplib, "SMTP_SSL", return_value=smtp):
+        with mock.patch.object(smtplib, "SMTP_SSL", return_value=smtp):
             fpe.cmd_send()
         return smtp.__enter__.return_value
 

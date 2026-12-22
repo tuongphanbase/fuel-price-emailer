@@ -40,14 +40,8 @@ import csv
 import json
 import os
 import re
-import smtplib
-import ssl
 import sys
-import time
 from datetime import datetime, timezone
-from email.mime.image import MIMEImage
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
 from email.utils import formataddr
 from html import escape
 from zoneinfo import ZoneInfo
@@ -56,6 +50,8 @@ import requests
 from bs4 import BeautifulSoup
 
 import botchart
+
+import botkit
 
 REPO_NAME = "fuel-price-emailer"
 USER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -311,16 +307,11 @@ def history_rows(items, stamp):
 # --------------------------------------------------------------------------
 
 def _get(url, headers=None, tries=3):
-    last = None
-    for attempt in range(tries):
-        try:
-            resp = requests.get(url, headers={"User-Agent": USER_AGENT, **(headers or {})}, timeout=25)
-            resp.raise_for_status()
-            return resp
-        except requests.RequestException as exc:
-            last = exc
-            time.sleep(2 * (attempt + 1))
-    raise last
+    """GET a page, trying up to `tries` times with a growing wait.
+    (The retry loop is botkit.http_get, shared by all the bots.)"""
+    return botkit.http_get(url, headers={"User-Agent": USER_AGENT, **(headers or {})}, timeout=25,
+                           attempts=tries, wait=lambda attempt, resp: 2 * attempt,
+                           retry_status=lambda status: True)
 
 
 def fetch_from_petrolimex():
@@ -496,45 +487,23 @@ def cmd_send():
         print("No email was generated (prices unchanged or source unavailable) - nothing to send.")
         return
 
-    sender = os.environ.get("GMAIL_ADDRESS")
-    app_password = os.environ.get("GMAIL_APP_PASSWORD")
-    recipient = os.environ.get("FUEL_RECIPIENT")
-    missing = [n for n, v in [("GMAIL_ADDRESS", sender), ("GMAIL_APP_PASSWORD", app_password),
-                              ("FUEL_RECIPIENT", recipient)] if not v]
-    if missing:
-        print(f"Missing required environment variables: {', '.join(missing)}", file=sys.stderr)
-        sys.exit(1)
+    sender, app_password, recipient = botkit.require_env(
+        "GMAIL_ADDRESS", "GMAIL_APP_PASSWORD", "FUEL_RECIPIENT")
 
     meta = load_json(meta_path)
-    with open(os.path.join(EMAIL_DIR, "subject.txt"), encoding="utf-8") as f:
-        subject = f.read()
-    with open(os.path.join(EMAIL_DIR, "body.html"), encoding="utf-8") as f:
-        html = f.read()
-    with open(os.path.join(EMAIL_DIR, "body.txt"), encoding="utf-8") as f:
-        text = f.read()
+    draft = botkit.read_draft(EMAIL_DIR)
+    subject, text = draft["subject"], draft["text"]
 
-    recipients = [r.strip() for r in recipient.split(",") if r.strip()]
-    body = MIMEMultipart("alternative")
-    body.attach(MIMEText(text, "plain", "utf-8"))
-    body.attach(MIMEText(html, "html", "utf-8"))
-    msg = body
+    recipients = botkit.split_recipients(recipient)
+    images = []
     chart_path = os.path.join(EMAIL_DIR, "chart.png")  # EMAIL_DIR is emptied by every generate
     if os.path.exists(chart_path):
         # "related" lets <img src="cid:fuelchart"> find the image.
-        msg = MIMEMultipart("related")
-        msg.attach(body)
         with open(chart_path, "rb") as f:
-            image = MIMEImage(f.read(), "png")
-        image.add_header("Content-ID", "<fuelchart>")
-        image.add_header("Content-Disposition", "inline", filename="bieu-do.png")
-        msg.attach(image)
-    msg["Subject"] = subject
-    msg["From"] = formataddr(("Giá xăng dầu", sender))
-    msg["To"] = ", ".join(recipients)
-
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as server:
-        server.login(sender, app_password)
-        server.send_message(msg, to_addrs=recipients)
+            images.append(("fuelchart", f.read(), "bieu-do.png"))
+    msg = botkit.build_email(subject, formataddr(("Giá xăng dầu", sender)), ", ".join(recipients),
+                             text, draft["html"], charset="utf-8", inline_images=images)
+    botkit.send_email(msg, sender, app_password, recipients)
     print(f"Sent to {len(recipients)} recipient(s).")
 
     # Only record the prices as sent once the email actually went out.
