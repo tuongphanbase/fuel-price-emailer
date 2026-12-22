@@ -1,5 +1,5 @@
 {
-  "subject": "Giá xăng dầu Petrolimex hiện tại (22/12/2026)",
-  "preview": "Giá xăng dầu Petrolimex hiện tại (22/12/2026)\n\nBảng giá bán lẻ hiện tại, gửi lần đầu để làm mốc. Từ lần sau bot chỉ gửi khi giá đổi.\n\n- Xăng E10 RON 95-V: Vùng 1 20.340, Vùng 2 20.740\n- Xăng E10 RON 95-III: Vùng 1 18.040, Vùng 2 18.400\n- Xăng E5 RON 92-II: Vùng 1 17.340, Vùng 2 17.680\n- DO 0,001S-V: Vùng 1 24.280, Vùng 2 24.760\n- DO 0,05S-II: Vùng 1 22.180, Vùng 2 22.620\n- Dầu hỏa 2-K: Vùng 1 21.690, Vùng 2 22.120\n\nBiểu đồ giá Vùng 1:\nChưa đủ lịch sử để vẽ biểu đồ (cần ít nhất 2 ngày có số liệu).\n\nĐơn vị: đồng/lít. Petrolimex cập nhật lúc 14:52 17/12/2026. Nguồn: Petrolimex (petrolimex.com.vn).",
-  "sent_at": "2026-12-22T07:09:11+00:00"
+  "subject": "Petrolimex cập nhật bảng giá xăng dầu (22/12/2026)",
+  "preview": "Petrolimex cập nhật bảng giá xăng dầu (22/12/2026)\n\nPetrolimex vừa điều chỉnh giá bán lẻ. Cột ± là mức thay đổi so với email trước.\n\n- Xăng E10 RON 95 mức 5: Vùng 1 20.340, Vùng 2 20.740\n- Xăng E10 RON 95 mức 3: Vùng 1 18.040, Vùng 2 18.400\n- Xăng E5 RON 92 mức 2: Vùng 1 17.340, Vùng 2 17.680\n- Dầu DO 0,001S mức 5: Vùng 1 24.280, Vùng 2 24.760\n- Dầu DO 0,05S mức 2: Vùng 1 22.180, Vùng 2 22.620\n- Dầu hỏa 2-K: Vùng 1 21.690 (0), Vùng 2 22.120 (0)\n\nKhông còn trong bảng giá: Xăng E10 RON 95-V, Xăng E10 RON 95-III, Xăng E5 RON 92-II, DO 0,001S-V, DO 0,05S-II\n\nBiểu đồ giá Vùng 1:\nChưa đủ lịch sử để vẽ biểu đồ (cần ít nhất 2 ngày có số liệu).\n\nĐơn vị: đồng/lít. Petrolimex cập nhật lúc không rõ. Nguồn: webgia.com (bảng giá Petrolimex).",
+  "sent_at": "2026-12-22T16:29:53+00:00"
 }
