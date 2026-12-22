@@ -1,21 +1,21 @@
 {
-  "Xăng E10 RON 95 mức 5": {
+  "Xăng E10 RON 95-V": {
     "zone1": 20340,
     "zone2": 20740
   },
-  "Xăng E10 RON 95 mức 3": {
+  "Xăng E10 RON 95-III": {
     "zone1": 18040,
     "zone2": 18400
   },
-  "Xăng E5 RON 92 mức 2": {
+  "Xăng E5 RON 92-II": {
     "zone1": 17340,
     "zone2": 17680
   },
-  "Dầu DO 0,001S mức 5": {
+  "DO 0,001S-V": {
     "zone1": 24280,
     "zone2": 24760
   },
-  "Dầu DO 0,05S mức 2": {
+  "DO 0,05S-II": {
     "zone1": 22180,
     "zone2": 22620
   },

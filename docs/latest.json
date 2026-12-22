@@ -4,27 +4,27 @@
   "item_count": 6,
   "prices": [
     {
-      "name": "Xăng E10 RON 95 mức 5",
+      "name": "Xăng E10 RON 95-V",
       "zone1": 20340,
       "zone2": 20740
     },
     {
-      "name": "Xăng E10 RON 95 mức 3",
+      "name": "Xăng E10 RON 95-III",
       "zone1": 18040,
       "zone2": 18400
     },
     {
-      "name": "Xăng E5 RON 92 mức 2",
+      "name": "Xăng E5 RON 92-II",
       "zone1": 17340,
       "zone2": 17680
     },
     {
-      "name": "Dầu DO 0,001S mức 5",
+      "name": "DO 0,001S-V",
       "zone1": 24280,
       "zone2": 24760
     },
     {
-      "name": "Dầu DO 0,05S mức 2",
+      "name": "DO 0,05S-II",
       "zone1": 22180,
       "zone2": 22620
     },
@@ -34,8 +34,8 @@
       "zone2": 22120
     }
   ],
-  "as_of": null,
-  "source": "webgia.com (bảng giá Petrolimex)",
-  "last_change_at": "2026-12-22T23:29:30+07:00",
-  "last_email_at": "2026-12-22T16:29:53+00:00"
+  "as_of": "2026-12-17T07:52:21.056Z",
+  "source": "Petrolimex (petrolimex.com.vn)",
+  "last_change_at": "2026-12-23T04:39:28+07:00",
+  "last_email_at": "2026-12-22T21:39:31+00:00"
 }
