@@ -11,6 +11,10 @@ Status page: https://tuongphanbase.github.io/fuel-price-emailer/
 - Every 30 minutes the workflow reads Petrolimex's retail price table.
 - If any price differs from the **last email that went out**, it emails the
   new table with a ± column per zone (▲ red for a rise, ▼ green for a cut).
+- Below the table is a chart of every product's Vùng 1 price over the last 180
+  days, from `history.csv`. It needs 2 days of history. It is an inline PNG from
+  `botchart.py` (shared with the other bots, original in `emailer-dashboard`),
+  since Gmail removes SVG.
 - The very first run sends the current table once as a starting point
   (turn this off with `SEND_ON_FIRST_RUN: "false"` in the workflow).
 - If an email can't be sent (missing secrets, Gmail error), the prices are

@@ -45,6 +45,7 @@ import ssl
 import sys
 import time
 from datetime import datetime, timezone
+from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.utils import formataddr
@@ -53,6 +54,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
+
+import botchart
 
 REPO_NAME = "fuel-price-emailer"
 USER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -238,7 +241,7 @@ def build_subject(rows, first, when_text):
     return f"Giá xăng dầu {trend}: {lead}{more} ({when_text})"
 
 
-def build_email(rows, removed, first, when_text, as_of_text, source_label):
+def build_email(rows, removed, first, when_text, as_of_text, source_label, chart=None):
     """-> (subject, html, text)."""
     subject = build_subject(rows, first, when_text)
 
@@ -265,6 +268,8 @@ def build_email(rows, removed, first, when_text, as_of_text, source_label):
             if first else "Petrolimex vừa điều chỉnh giá bán lẻ. Cột ± là mức thay đổi so với email trước.")
     removed_html = (f'<p style="color:#666;font-size:13px">Không còn trong bảng giá: {escape(", ".join(removed))}.</p>'
                     if removed else "")
+    chart_html = (f'<h3 style="margin:18px 0 8px;font-size:15px">Biểu đồ giá Vùng 1</h3>{chart["html"]}'
+                  if chart else "")
     html = f"""<!doctype html>
 <html lang="vi"><body style="font-family:Arial,Helvetica,sans-serif;color:#222;margin:0;padding:16px;background:#f6f6f6">
 <div style="max-width:640px;margin:0 auto;background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:20px">
@@ -279,6 +284,7 @@ def build_email(rows, removed, first, when_text, as_of_text, source_label):
 <tbody>{''.join(body_rows)}</tbody>
 </table>
 {removed_html}
+{chart_html}
 <p style="margin:14px 0 0;color:#888;font-size:12px">Đơn vị: đồng/lít. Vùng 2 là các địa bàn xa cảng, kho.
 Petrolimex cập nhật lúc {escape(as_of_text)}. Nguồn: {escape(source_label)}.</p>
 </div></body></html>"""
@@ -290,6 +296,8 @@ Petrolimex cập nhật lúc {escape(as_of_text)}. Nguồn: {escape(source_label
         lines.append(f"- {r['name']}: Vùng 1 {fmt_vnd(r['zone1'])}{d1}, Vùng 2 {fmt_vnd(r.get('zone2'))}{d2}")
     if removed:
         lines += ["", "Không còn trong bảng giá: " + ", ".join(removed)]
+    if chart:
+        lines += ["", "Biểu đồ giá Vùng 1:"] + chart["text"]
     lines += ["", f"Đơn vị: đồng/lít. Petrolimex cập nhật lúc {as_of_text}. Nguồn: {source_label}."]
     return subject, html, "\n".join(lines)
 
@@ -374,6 +382,24 @@ def append_history(rows):
         writer.writerows(rows)
 
 
+CHART_DAYS = 180
+
+
+def history_chart(items, today):
+    """Zone 1 price of every product in today's table over the last CHART_DAYS
+    days. history.csv only gets rows when the table changes, so a price holds
+    until the next row. Returns botchart.email_chart()'s {"png", "html", "text"}."""
+    points = {i["name"]: [] for i in items}
+    if os.path.exists(HISTORY_FILE):
+        with open(HISTORY_FILE, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                if row.get("product") in points:
+                    points[row["product"]].append((row.get("timestamp"), row.get("price")))
+    panels = [botchart.panel(name, rows, unit="đ", days=CHART_DAYS, today=today, step=True, good="down")
+              for name, rows in points.items()]
+    return botchart.email_chart("fuelchart", panels)
+
+
 def write_status(status, items=None, as_of=None, source=None, last_change=None, error=None):
     """docs/latest.json, kept free of a per-run timestamp so the bot only
     commits it when something actually changes."""
@@ -447,9 +473,13 @@ def cmd_generate():
         return
 
     rows, removed = compare(last_sent, items)
+    chart = history_chart(items, now)
     subject, html, text = build_email(rows, removed, first, now.strftime("%d/%m/%Y"),
-                                      format_as_of(as_of, tz), source)
+                                      format_as_of(as_of, tz), source, chart)
     os.makedirs(EMAIL_DIR, exist_ok=True)
+    if chart["png"]:
+        with open(os.path.join(EMAIL_DIR, "chart.png"), "wb") as f:
+            f.write(chart["png"])
     with open(os.path.join(EMAIL_DIR, "subject.txt"), "w", encoding="utf-8") as f:
         f.write(subject)
     with open(os.path.join(EMAIL_DIR, "body.html"), "w", encoding="utf-8") as f:
@@ -484,12 +514,23 @@ def cmd_send():
         text = f.read()
 
     recipients = [r.strip() for r in recipient.split(",") if r.strip()]
-    msg = MIMEMultipart("alternative")
+    body = MIMEMultipart("alternative")
+    body.attach(MIMEText(text, "plain", "utf-8"))
+    body.attach(MIMEText(html, "html", "utf-8"))
+    msg = body
+    chart_path = os.path.join(EMAIL_DIR, "chart.png")  # EMAIL_DIR is emptied by every generate
+    if os.path.exists(chart_path):
+        # "related" lets <img src="cid:fuelchart"> find the image.
+        msg = MIMEMultipart("related")
+        msg.attach(body)
+        with open(chart_path, "rb") as f:
+            image = MIMEImage(f.read(), "png")
+        image.add_header("Content-ID", "<fuelchart>")
+        image.add_header("Content-Disposition", "inline", filename="bieu-do.png")
+        msg.attach(image)
     msg["Subject"] = subject
     msg["From"] = formataddr(("Giá xăng dầu", sender))
     msg["To"] = ", ".join(recipients)
-    msg.attach(MIMEText(text, "plain", "utf-8"))
-    msg.attach(MIMEText(html, "html", "utf-8"))
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as server:
         server.login(sender, app_password)

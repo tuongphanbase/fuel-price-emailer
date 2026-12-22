@@ -213,6 +213,23 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(status["status"], "ok")
         self.assertEqual(status["prices"][0]["zone1"], 20660)
 
+    def test_history_chart_in_the_email(self):
+        self.generate(ITEMS)
+        with open("email/body.html", encoding="utf-8") as f:
+            self.assertIn("Chưa đủ lịch sử", f.read())  # first day: words only
+        self.send()
+        with open("history.csv", "w", encoding="utf-8") as f:
+            f.write("timestamp,product,price,price_zone2\n"
+                    f"2026-12-01 15:00,{ITEMS[0]['name']},{ITEMS[0]['zone1'] - 500},\n")
+        with mock.patch.object(fpe, "CHART_DAYS", 36500):
+            self.generate([dict(ITEMS[0], zone1=ITEMS[0]["zone1"] + 100)] + ITEMS[1:])
+        with open("email/body.txt", encoding="utf-8") as f:
+            self.assertIn("Biểu đồ giá Vùng 1:\n- " + ITEMS[0]["name"], f.read())
+        msg = self.send().send_message.call_args.args[0]
+        self.assertEqual(msg.get_content_type(), "multipart/related")
+        self.assertTrue(msg["Subject"] and msg["To"])
+        self.assertEqual([p["Content-ID"] for p in msg.walk() if p.get_content_type() == "image/png"], ["<fuelchart>"])
+
     def test_unsent_change_is_kept_until_it_goes_out(self):
         # Without the Gmail secrets nothing is sent, so every run keeps the email ready.
         self.generate(ITEMS)
