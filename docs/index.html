@@ -47,7 +47,10 @@
     </table>
     <p class="foot">Đơn vị: đồng/lít. Vùng 2 là các địa bàn xa cảng, kho. Bot kiểm tra 30 phút một lần.</p>
   </section>
+  <section id="history" hidden></section>
 </main>
 <script src="app.js"></script>
+<script src="../emailer-dashboard/botchart.js"></script>
+<script>if(window.BotChart) BotChart.mount(document.getElementById('history'), {repo: 'fuel-price-emailer'});</script>
 </body>
 </html>

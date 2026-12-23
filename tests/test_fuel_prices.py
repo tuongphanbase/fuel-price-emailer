@@ -231,6 +231,23 @@ class FlowTests(unittest.TestCase):
         self.assertTrue(msg["Subject"] and msg["To"])
         self.assertEqual([p["Content-ID"] for p in msg.walk() if p.get_content_type() == "image/png"], ["<fuelchart>"])
 
+    def test_status_page_chart_on_every_run(self):
+        with open("history.csv", "w", encoding="utf-8") as f:
+            f.write("timestamp,product,price,price_zone2\n"
+                    f"2026-12-01 15:00,{ITEMS[0]['name']},{ITEMS[0]['zone1'] - 500},\n")
+        with mock.patch.object(fpe, "CHART_DAYS", 36500):
+            self.generate(ITEMS)
+            data = fpe.load_json("docs/chart.json")
+            self.assertEqual(data["panels"][0]["title"], ITEMS[0]["name"])
+            self.assertTrue(data["panels"][0]["step"])
+            self.assertIn("Giá vùng 1", data["caption"])
+            self.send()
+            # No change, no email: the page chart is still kept up to date.
+            os.remove("docs/chart.json")
+            self.generate(ITEMS)
+            self.assertFalse(os.path.exists("email/meta.json"))
+            self.assertTrue(os.path.exists("docs/chart.json"))
+
     def test_unsent_change_is_kept_until_it_goes_out(self):
         # Without the Gmail secrets nothing is sent, so every run keeps the email ready.
         self.generate(ITEMS)

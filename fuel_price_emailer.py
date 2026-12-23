@@ -376,19 +376,35 @@ def append_history(rows):
 CHART_DAYS = 180
 
 
-def history_chart(items, today):
+CHART_PAGE_FILE = os.path.join("docs", "chart.json")  # the status page's "Những ngày qua"
+
+
+def history_panels(items, today):
     """Zone 1 price of every product in today's table over the last CHART_DAYS
-    days. history.csv only gets rows when the table changes, so a price holds
-    until the next row. Returns botchart.email_chart()'s {"png", "html", "text"}."""
+    days, as botchart panels. history.csv only gets rows when the table
+    changes, so a price holds until the next row."""
     points = {i["name"]: [] for i in items}
     if os.path.exists(HISTORY_FILE):
         with open(HISTORY_FILE, newline="", encoding="utf-8") as f:
             for row in csv.DictReader(f):
                 if row.get("product") in points:
                     points[row["product"]].append((row.get("timestamp"), row.get("price")))
-    panels = [botchart.panel(name, rows, unit="đ", days=CHART_DAYS, today=today, step=True, good="down")
-              for name, rows in points.items()]
-    return botchart.email_chart("fuelchart", panels)
+    return [botchart.panel(name, rows, unit="đ", days=CHART_DAYS, today=today, step=True, good="down")
+            for name, rows in points.items()]
+
+
+def history_chart(items, today):
+    """history_panels() as botchart.email_chart()'s {"png", "html", "text"}."""
+    return botchart.email_chart("fuelchart", history_panels(items, today))
+
+
+def save_page_chart(items, today):
+    """docs/chart.json for the status page, on every run with prices (not only
+    when an email goes out). Written only when it changes."""
+    try:
+        botchart.save_page(CHART_PAGE_FILE, history_panels(items, today), note="Giá vùng 1, đồng/lít.")
+    except Exception as exc:  # the page must never stop the bot
+        print(f"Could not update {CHART_PAGE_FILE}: {exc}", file=sys.stderr)
 
 
 def write_status(status, items=None, as_of=None, source=None, last_change=None, error=None):
@@ -453,6 +469,7 @@ def cmd_generate():
         write_json(LAST_SEEN_FILE, as_price_map(items))
         last_change = now.isoformat(timespec="seconds")
     write_status("ok", items=items, as_of=as_of, source=source, last_change=last_change)
+    save_page_chart(items, now)
 
     first = last_sent is None
     if first and (os.environ.get("SEND_ON_FIRST_RUN") or "true").lower() != "true":
