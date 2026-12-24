@@ -5,37 +5,37 @@
   "prices": [
     {
       "name": "Xăng E10 RON 95-V",
-      "zone1": 20340,
-      "zone2": 20740
+      "zone1": 20930,
+      "zone2": 21340
     },
     {
       "name": "Xăng E10 RON 95-III",
-      "zone1": 18040,
-      "zone2": 18400
+      "zone1": 18630,
+      "zone2": 19000
     },
     {
       "name": "Xăng E5 RON 92-II",
-      "zone1": 17340,
-      "zone2": 17680
+      "zone1": 17900,
+      "zone2": 18250
     },
     {
       "name": "DO 0,001S-V",
-      "zone1": 24280,
-      "zone2": 24760
+      "zone1": 24450,
+      "zone2": 24930
     },
     {
       "name": "DO 0,05S-II",
-      "zone1": 22180,
-      "zone2": 22620
+      "zone1": 22350,
+      "zone2": 22790
     },
     {
       "name": "Dầu hỏa 2-K",
-      "zone1": 21690,
-      "zone2": 22120
+      "zone1": 22020,
+      "zone2": 22460
     }
   ],
-  "as_of": "2026-12-17T07:52:21.056Z",
+  "as_of": "2026-12-24T07:57:38.967Z",
   "source": "Petrolimex (petrolimex.com.vn)",
-  "last_change_at": "2026-12-23T04:39:28+07:00",
-  "last_email_at": "2026-12-22T21:39:31+00:00"
+  "last_change_at": "2026-12-24T15:16:59+07:00",
+  "last_email_at": "2026-12-24T08:17:04+00:00"
 }
