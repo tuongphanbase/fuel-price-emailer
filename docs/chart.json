@@ -5,19 +5,19 @@
   {
    "title": "Xăng E10 RON 95-V",
    "detail": "",
-   "value": "21.200 đ",
-   "change": "▲ +4,2%",
+   "value": "23.090 đ",
+   "change": "▲ +13,5%",
    "tone": "bad",
    "since": "so với 22/12",
    "low": "20.340 đ",
-   "high": "21.200 đ",
+   "high": "23.090 đ",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Xăng E10 RON 95-V: 21.200 đ, ▲ +4,2% so với 22/12 (thấp nhất 20.340 đ, cao nhất 21.200 đ)",
+   "summary": "Xăng E10 RON 95-V: 23.090 đ, ▲ +13,5% so với 22/12 (thấp nhất 20.340 đ, cao nhất 23.090 đ)",
    "step": true,
    "scale": [
-    20240.0,
-    21300.0
+    20340.0,
+    23090.0
    ],
    "points": [
     [
@@ -35,25 +35,29 @@
     [
      "2026-12-31",
      21200.0
+    ],
+    [
+     "2027-01-01",
+     23090.0
     ]
    ]
   },
   {
    "title": "Xăng E10 RON 95-III",
    "detail": "",
-   "value": "18.900 đ",
-   "change": "▲ +4,8%",
+   "value": "20.790 đ",
+   "change": "▲ +15,2%",
    "tone": "bad",
    "since": "so với 22/12",
    "low": "18.040 đ",
-   "high": "18.900 đ",
+   "high": "20.790 đ",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Xăng E10 RON 95-III: 18.900 đ, ▲ +4,8% so với 22/12 (thấp nhất 18.040 đ, cao nhất 18.900 đ)",
+   "summary": "Xăng E10 RON 95-III: 20.790 đ, ▲ +15,2% so với 22/12 (thấp nhất 18.040 đ, cao nhất 20.790 đ)",
    "step": true,
    "scale": [
-    17997.5,
-    18942.5
+    18040.0,
+    20790.0
    ],
    "points": [
     [
@@ -71,25 +75,29 @@
     [
      "2026-12-31",
      18900.0
+    ],
+    [
+     "2027-01-01",
+     20790.0
     ]
    ]
   },
   {
    "title": "Xăng E5 RON 92-II",
    "detail": "",
-   "value": "18.140 đ",
-   "change": "▲ +4,6%",
+   "value": "19.950 đ",
+   "change": "▲ +15,1%",
    "tone": "bad",
    "since": "so với 22/12",
    "low": "17.340 đ",
-   "high": "18.140 đ",
+   "high": "19.950 đ",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Xăng E5 RON 92-II: 18.140 đ, ▲ +4,6% so với 22/12 (thấp nhất 17.340 đ, cao nhất 18.140 đ)",
+   "summary": "Xăng E5 RON 92-II: 19.950 đ, ▲ +15,1% so với 22/12 (thấp nhất 17.340 đ, cao nhất 19.950 đ)",
    "step": true,
    "scale": [
-    17286.5,
-    18193.5
+    17340.0,
+    19950.0
    ],
    "points": [
     [
@@ -107,25 +115,29 @@
     [
      "2026-12-31",
      18140.0
+    ],
+    [
+     "2027-01-01",
+     19950.0
     ]
    ]
   },
   {
    "title": "DO 0,001S-V",
    "detail": "",
-   "value": "23.610 đ",
-   "change": "▼ -2,8%",
-   "tone": "good",
+   "value": "25.760 đ",
+   "change": "▲ +6,1%",
+   "tone": "bad",
    "since": "so với 22/12",
    "low": "23.610 đ",
-   "high": "24.450 đ",
+   "high": "25.760 đ",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "DO 0,001S-V: 23.610 đ, ▼ -2,8% so với 22/12 (thấp nhất 23.610 đ, cao nhất 24.450 đ)",
+   "summary": "DO 0,001S-V: 25.760 đ, ▲ +6,1% so với 22/12 (thấp nhất 23.610 đ, cao nhất 25.760 đ)",
    "step": true,
    "scale": [
-    23418.75,
-    24641.25
+    23610.0,
+    25760.0
    ],
    "points": [
     [
@@ -143,25 +155,29 @@
     [
      "2026-12-31",
      23610.0
+    ],
+    [
+     "2027-01-01",
+     25760.0
     ]
    ]
   },
   {
    "title": "DO 0,05S-II",
    "detail": "",
-   "value": "21.510 đ",
-   "change": "▼ -3,0%",
-   "tone": "good",
+   "value": "23.660 đ",
+   "change": "▲ +6,7%",
+   "tone": "bad",
    "since": "so với 22/12",
    "low": "21.510 đ",
-   "high": "22.350 đ",
+   "high": "23.660 đ",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "DO 0,05S-II: 21.510 đ, ▼ -3,0% so với 22/12 (thấp nhất 21.510 đ, cao nhất 22.350 đ)",
+   "summary": "DO 0,05S-II: 23.660 đ, ▲ +6,7% so với 22/12 (thấp nhất 21.510 đ, cao nhất 23.660 đ)",
    "step": true,
    "scale": [
-    21371.25,
-    22488.75
+    21510.0,
+    23660.0
    ],
    "points": [
     [
@@ -179,25 +195,29 @@
     [
      "2026-12-31",
      21510.0
+    ],
+    [
+     "2027-01-01",
+     23660.0
     ]
    ]
   },
   {
    "title": "Dầu hỏa 2-K",
    "detail": "",
-   "value": "20.930 đ",
-   "change": "▼ -3,5%",
-   "tone": "good",
+   "value": "23.030 đ",
+   "change": "▲ +6,2%",
+   "tone": "bad",
    "since": "so với 22/12",
    "low": "20.930 đ",
-   "high": "22.020 đ",
+   "high": "23.030 đ",
    "low_word": "thấp nhất",
    "high_word": "cao nhất",
-   "summary": "Dầu hỏa 2-K: 20.930 đ, ▼ -3,5% so với 22/12 (thấp nhất 20.930 đ, cao nhất 22.020 đ)",
+   "summary": "Dầu hỏa 2-K: 23.030 đ, ▲ +6,2% so với 22/12 (thấp nhất 20.930 đ, cao nhất 23.030 đ)",
    "step": true,
    "scale": [
-    20924.5,
-    22025.5
+    20930.0,
+    23030.0
    ],
    "points": [
     [
@@ -215,6 +235,10 @@
     [
      "2026-12-31",
      20930.0
+    ],
+    [
+     "2027-01-01",
+     23030.0
     ]
    ]
   }
